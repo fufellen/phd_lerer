@@ -15,6 +15,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+_trapz = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -177,8 +179,8 @@ def pattern_metrics(
         max(float(np.max(normalized[~main_mask])), 1e-300)
     )
 
-    total_integral = float(np.trapz(power, theta_rad))
-    main_integral = float(np.trapz(np.where(main_mask, power, 0.0), theta_rad))
+    total_integral = float(_trapz(power, theta_rad))
+    main_integral = float(_trapz(np.where(main_mask, power, 0.0), theta_rad))
     tx = float(np.sum(amplitudes**2) / n_elements)
     denom_coherent = n_elements * float(np.sum(amplitudes**2))
 
