@@ -146,7 +146,8 @@ def converge(what="prog", workers=5):
     """Сходимость в точках, где программа и метод Фурье-мод при 221 гармонике расходятся сильнее всего.
     what = prog: базисы программы; what = fmm: число гармоник метода Фурье-мод. -> results/port_c_rect_jc_convergence.csv"""
     RES.mkdir(exist_ok=True)
-    path = RES / "port_c_rect_jc_convergence.csv"
+    # два файла: расчёты программы и метода Фурье-мод могут идти одновременно и не должны писать в один файл
+    path = RES / ("port_c_rect_jc_convergence.csv" if what == "prog" else "port_c_rect_jc_convergence_fmm.csv")
     head = "series lambda_nm method param R T A seconds".split()
     done = done_keys(path, head[:4])
     new = not path.exists()
