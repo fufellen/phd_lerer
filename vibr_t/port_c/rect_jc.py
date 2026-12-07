@@ -50,6 +50,12 @@ SERIES = {
 }
 
 
+MAIN = list(SERIES)
+# дополнительный ряд: серебро с поправкой на конечный радиус частиц (3) - насколько резонанс формулы (1)
+# с постоянными массивного металла уширяется при учёте размера
+SERIES["Ag_MLWA15"] = ("Ag", "MLWA15", 1.77, 100.0)
+
+
 def eps_series(name, lam):
     """Проницаемость композита ряда при Im eps >= 0 и решётка этого ряда."""
     metal, rule, n_m, h = SERIES[name]
@@ -76,7 +82,7 @@ def solve_point(name, lam, basis=BASIS):
     return e, r
 
 
-def spectra(workers=3, hours=6.0, fine=False):
+def spectra(workers=3, hours=6.0, fine=False, only=None):
     """fine=False: сетка 5 нм по всем рядам. fine=True: добавка для рисунков - шаг 1 нм на 600-750 нм для всех рядов
     (слой там частично прозрачен, спектры осциллируют с периодом 25-35 нм) и шаг 2 нм на 400-600 нм для серебра
     и для матрицы n = 2,5 и 3, у которых особенности есть и в коротковолновой части."""
@@ -85,13 +91,13 @@ def spectra(workers=3, hours=6.0, fine=False):
     head = "series lambda_nm N_g M_z M_xy Re_eps Im_eps R T A seconds".split()
     done = done_keys(path, head[:5])
     if fine:
-        pairs = [(s, float(x)) for x in range(600, 751) for s in SERIES]
+        pairs = [(s, float(x)) for x in range(600, 751) for s in MAIN]
         pairs += [(s, float(x)) for x in range(400, 600, 2) for s in ("Ag_MG", "Cu_MG_n2.5_h125", "Cu_MG_n3.0_h125")]
     else:
         lams = [float(x) for x in range(400, 751, 5)]
         # сначала сетка 50 нм по всем рядам, затем 10 нм, затем 5 нм: прерванный прогон оставляет полные редкие спектры
         order = sorted(lams, key=lambda x: (0 if x % 50 == 0 else 1 if x % 10 == 0 else 2, x))
-        pairs = [(s, lam) for lam in order for s in SERIES]
+        pairs = [(s, lam) for lam in order for s in (only or MAIN)]
     jobs = [(s, lam) for s, lam in pairs
             if (s, "%g" % lam, str(BASIS[0]), str(BASIS[1]), str(BASIS[2])) not in done]
     print("заданий", len(jobs), "потоков", workers, "предел, ч", hours, flush=True)
@@ -131,7 +137,7 @@ def fourier(ng=221):
         if new:
             w.writerow(head)
         for lam in [float(x) for x in range(400, 751, 50)]:
-            for s in SERIES:
+            for s in MAIN:
                 if (s, "%g" % lam, str(ng)) in done:
                     continue
                 e, g = eps_series(s, lam)
@@ -230,7 +236,9 @@ def compare():
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd in ("spectra", "fine"):
+    if cmd == "extra":
+        spectra(int(sys.argv[2]) if len(sys.argv) > 2 else 3, 1.0, only=["Ag_MLWA15"])
+    elif cmd in ("spectra", "fine"):
         spectra(int(sys.argv[2]) if len(sys.argv) > 2 else 3, float(sys.argv[3]) if len(sys.argv) > 3 else 6.0, fine=(cmd == "fine"))
     elif cmd == "point":
         t = time.time()
