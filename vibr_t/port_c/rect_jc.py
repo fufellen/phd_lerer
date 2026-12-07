@@ -137,6 +137,56 @@ def fourier(ng=221):
                 print(s, lam, ng, "R=%.5f A=%.5f %.0f с" % (r.R, r.A, time.time() - t0), flush=True)
 
 
+CONV_POINTS = [("Ag_MG", 440.0), ("Ag_MG", 450.0), ("Ag_MG", 600.0), ("Ag_MG", 750.0),
+               ("Cu_MG_n3.0_h125", 450.0), ("Cu_MG_n3.0_h125", 690.0), ("Cu_MG_n3.0_h125", 750.0),
+               ("Cu_MG_n2.5_h125", 640.0), ("Cu_MG_n2.5_h125", 750.0), ("Au_MG", 550.0), ("Au_MG", 700.0)]
+
+
+def converge(what="prog", workers=5):
+    """Сходимость в точках, где программа и метод Фурье-мод при 221 гармонике расходятся сильнее всего.
+    what = prog: базисы программы; what = fmm: число гармоник метода Фурье-мод. -> results/port_c_rect_jc_convergence.csv"""
+    RES.mkdir(exist_ok=True)
+    path = RES / "port_c_rect_jc_convergence.csv"
+    head = "series lambda_nm method param R T A seconds".split()
+    done = done_keys(path, head[:4])
+    new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(head)
+        if what == "prog":
+            bases = [(50, 5, 5), (50, 5, 7), (100, 5, 5), (100, 5, 9)]
+            jobs = [(s, lam, b) for b in bases for s, lam in CONV_POINTS
+                    if (s, "%g" % lam, "prog", "%d-%d-%d" % b) not in done]
+            print("заданий", len(jobs), flush=True)
+
+            def one(j):
+                t0 = time.time()
+                e, r = solve_point(j[0], j[1], j[2])
+                return j, r, time.time() - t0
+
+            with ThreadPoolExecutor(workers) as ex:
+                for j, r, dt in ex.map(one, jobs):
+                    w.writerow([j[0], "%g" % j[1], "prog", "%d-%d-%d" % j[2], r["R"], r["T"], r["A"], round(dt, 1)])
+                    f.flush()
+                    print(j, "A=%.4f %.0f с" % (r["A"], dt), flush=True)
+        else:
+            for ng, nx in ((221, 120), (441, 120), (841, 160)):
+                for s, lam in CONV_POINTS:
+                    if (s, "%g" % lam, "fmm", str(ng)) in done:
+                        continue
+                    e, g = eps_series(s, lam)
+                    layers = [L.Pillar(g.h_pillar / 1000.0, g.ax / 1000.0, g.ay / 1000.0, e, 1.0 + 0j, "square", 0.0, "pillars"),
+                              L.Uniform(g.h_layer / 1000.0, e, "comp"),
+                              L.Uniform(g.h_buffer / 1000.0, g.n_buffer ** 2 + 0j, "spacer")]
+                    t0 = time.time()
+                    r = L.solve(lam, g.period / 1000.0, layers, eps_sub=g.n_sub ** 2 + 0j, nG=ng, nx=nx)
+                    w.writerow([s, "%g" % lam, "fmm", ng, "%.6f" % r.R, "%.6f" % r.T, "%.6f" % r.A, round(time.time() - t0, 1)])
+                    f.flush()
+                    print(s, lam, ng, "A=%.5f %.0f с" % (r.A, time.time() - t0), flush=True)
+    print("готово", flush=True)
+
+
 def compare():
     prog, four = {}, {}
     for r in csv.DictReader(open(RES / "port_c_rect_jc.csv", encoding="utf-8")):
@@ -180,5 +230,7 @@ if __name__ == "__main__":
               "R = %.5f (%.2f дБ), T = %.5f, A = %.4f, %.0f с" % (r["R"], 10 * math.log10(r["R"]), r["T"], r["A"], time.time() - t))
     elif cmd == "fourier":
         fourier(int(sys.argv[2]) if len(sys.argv) > 2 else 221)
+    elif cmd == "converge":
+        converge(sys.argv[2] if len(sys.argv) > 2 else "prog", int(sys.argv[3]) if len(sys.argv) > 3 else 5)
     elif cmd == "compare":
         compare()
