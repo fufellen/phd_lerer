@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Поглотители статей 1 и 2 в COMSOL (четверть ячейки, RunAbsorber13) против метода Фурье-мод и программы VIBR_T.
 
-  python ir_comsol_compare.py <файл absorber13_results.csv>
+  python ir_comsol_compare.py <файл absorber13_results.csv> [ещё файлы] [--skip метка]
+Метки Au_MG_jc_* считаются с золотом Джонсона и Кристи (ряд Au_MG из vibr_t/port_c/rect_jc.py), остальные Au_MG_* -
+с таблицей программы; --skip убирает ряд из сводки и рисунка.
 Пишет сводку на экран и рисунок в _media заметки; ответ метода Фурье-мод кэшируется в ir_fourier_cache.csv.
 """
 import csv
@@ -27,12 +29,17 @@ if hasattr(sys.stdout, "reconfigure"):
 
 D = C.data_dir()
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "vibr_t" / "port_c"))
+import rect_jc as J  # noqa: E402
+
 AU = L.AuModel("lerer")
 EH = complex(L.N_HOST ** 2, 0.0)
 GEOM = {"ZrN+AZO_10_5000": ("ZrN+AZO_10", 800.0, 500.0, 300.0, 5000.0), "TiN+AZO_10_5000": ("TiN+AZO_10", 800.0, 500.0, 300.0, 5000.0)}
 
 
 def eps_of(label, lam):
+    if label.startswith("Au_MG_jc"):
+        return J.eps_series("Au_MG", lam)[0]
     if label.startswith("Au_MG"):
         return L.mg(EH, AU(lam), 0.10)
     return C.eps_combo(GEOM[label][0], lam)
@@ -77,13 +84,21 @@ def vibr():
         for r in csv.DictReader(open(p2, encoding="utf-8")):
             if r["series"] == "MG":
                 v.setdefault("Au_MG_2000", {})[float(r["lambda_nm"])] = float(r["A"])
+    p3 = REPO / "vibr_t" / "results" / "port_c_rect_jc.csv"
+    if p3.exists():
+        for r in csv.DictReader(open(p3, encoding="utf-8")):
+            if r["series"] == "Au_MG":
+                v.setdefault("Au_MG_jc_2000", {})[float(r["lambda_nm"])] = float(r["A"])
     return v
 
 
-def main(path):
+def main(paths, skip=()):
     last = {}
-    for r in csv.DictReader(open(path, encoding="utf-8")):
-        last[(r["label"], r["case"], r["lambda_nm"])] = r  # при повторном счёте берётся последняя строка
+    for path in paths:
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            if r["label"] in skip:
+                continue
+            last[(r["label"], r["case"], r["lambda_nm"])] = r  # при повторном счёте берётся последняя строка
     rows = list(last.values())
     print("строк", len(rows))
     print("--- контроль: матрица переноса")
@@ -118,7 +133,7 @@ def main(path):
             print("%-18s %6.0f нм: A %.4f (%s эл.) -> %.4f (%s эл.), разность %+.4f" % (lab, x, float(rb["A"]), rb["elements"], float(rf["A"]), rf["elements"], d))
         print("наибольшая разность %.4f" % worst)
     summary = {}
-    for label, g in by.items():
+    for label, g in sorted(by.items(), key=lambda kv: not kv[0].startswith("Au")):  # золото - первой панелью
         g.sort(key=lambda r: float(r["lambda_nm"]))
         print("---", label)
         lam, ac, af, av = [], [], [], []
@@ -163,7 +178,9 @@ def plot(s):
         b.set_xlabel("Длина волны, нм")
         b.set_ylabel("Разность A")
         b.grid(alpha=0.3)
-        b.legend(fontsize=9.5)
+        lo, hi = b.get_ylim()
+        b.set_ylim(lo - 0.38 * (hi - lo), hi)  # место под легенду: при выборе места «best» она закрывала наибольшую разность
+        b.legend(fontsize=9.5, loc="lower right")
     fig.legend(handles, labels, loc="upper center", ncol=3, fontsize=11, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     out = P.media() / P.out_name("COMSOL против метода Фурье-мод и программы VIBR_T.png")
@@ -172,4 +189,6 @@ def plot(s):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    args = sys.argv[1:]
+    skip = [args[i + 1] for i, a in enumerate(args) if a == "--skip"]
+    main([a for i, a in enumerate(args) if a != "--skip" and (i == 0 or args[i - 1] != "--skip")], skip)
