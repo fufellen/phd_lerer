@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{9436322e-6749-4f48-b060-dcc68b9ac7f4}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;rc;def;r;odl;idl;hpj;bat</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{0b494b81-3151-4e2a-8993-d10c92e6e792}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Answer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Bessel.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Cel.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CELINEG.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Detcoml.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DETSIG.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Dr_czeid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Ellip integral.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FSKCOM.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Fun makdon.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Gauss.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="General.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HERMIT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HORKUZ.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="In.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ITERSLA_w.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="JACOB.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="KVADR_GAU.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Legendr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MAT1D.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MAT2D.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Mat3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MAT4D.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Mbess.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MEM1D.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MEM2D.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MEMCHK.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Mul_div.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MUL_DIV_a.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="New_ kv_Gauss.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="NEW_C.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SORT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SORTINT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StdAfx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TIM.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Uzli.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Uzli_ga.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="COMMON.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MATRIX.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MATRIX_4.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MEMCHK.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="newLib.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StdAfx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Readme.txt" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,107 @@
+
+
+  Rectangles
+
+  dx =400.000  dy =400.000
+  n[1]= 1.00000  k[1] = 0.00000
+  n[2]= 1.00000  k_[2] = 0.00000  H[1] =100.000   Hole
+  n[3]= 1.77000  k_[3] = 0.00000  H[2] =2000.000
+  n[4]= 1.45000  k_[4] = 0.00000  H[3] =325.000
+  n[5]= 1.45000  k[5] = 0.00000
+
+  n_hol= 1  n_squ= 1 
+   A_t[n][m]=250.000  B_t[n][m]=250.000
+   A_b[n][m]=250.000  B_b[n][m]=250.000
+   X_c[n][m]= 0.000  Y_c[n][m]= 0.000
+   n_l[n][m]= 1.770  k_l[n][m]= 0.000
+
+
+
+  N_g=30  M_z= 5      M_x= 5  M_y= 5
+
+    TET = 0.000    FI= 0.000
+
+
+            lamda =  400.014 
+
+
+    FORMULA =  1    Re_eps =  3.390       Im_eps =  -0.650 
+
+
+    m=   3    Re_eps =  3.390       Im_eps =  -0.650    M_z_calc= 5   MS_=375 
+  p  q     Rpq         Tpq            delta P      for s - POLARIZATION
+  p  q     Rpq         Tpq   N=10lg(Rp/Rs)  delta P     for p - POLARIZATION
+
+         s - POLARIZATION
+  -31.60551  -51.22906     9.993e-001
+	            		 To p: 0.00000      To s: 0.00069
+
+
+         p - POLARIZATION
+  -31.60551  -51.22906     9.993e-001
+	            		 To p: 0.00069      To s: 0.00000
+
+
+            lamda =  500.014 
+
+
+    FORMULA =  1    Re_eps =  3.547       Im_eps =  -1.486 
+
+
+    m=   3    Re_eps =  3.547       Im_eps =  -1.486    M_z_calc= 5   MS_=375 
+  p  q     Rpq         Tpq            delta P      for s - POLARIZATION
+  p  q     Rpq         Tpq   N=10lg(Rp/Rs)  delta P     for p - POLARIZATION
+
+         s - POLARIZATION
+  -25.83912  -86.99566     9.974e-001
+	            		 To p: 0.00000      To s: 0.00261
+
+
+         p - POLARIZATION
+  -25.83912  -86.99566     9.974e-001
+	            		 To p: 0.00261      To s: 0.00000
+
+
+            lamda =  600.014 
+
+
+    FORMULA =  1    Re_eps =  5.190       Im_eps =  -1.490 
+
+
+    m=   3    Re_eps =  5.190       Im_eps =  -1.490    M_z_calc= 5   MS_=375 
+  p  q     Rpq         Tpq            delta P      for s - POLARIZATION
+  p  q     Rpq         Tpq   N=10lg(Rp/Rs)  delta P     for p - POLARIZATION
+
+         s - POLARIZATION
+  -17.94790  -61.61322     9.840e-001
+	            		 To p: 0.00000      To s: 0.01604
+
+
+         p - POLARIZATION
+  -17.94790  -61.61322     9.840e-001
+	            		 To p: 0.01604      To s: 0.00000
+
+
+            lamda =  700.014 
+
+
+    FORMULA =  1    Re_eps =  5.138       Im_eps =  -0.328 
+
+
+    m=   3    Re_eps =  5.138       Im_eps =  -0.328    M_z_calc= 5   MS_=375 
+  p  q     Rpq         Tpq            delta P      for s - POLARIZATION
+  p  q     Rpq         Tpq   N=10lg(Rp/Rs)  delta P     for p - POLARIZATION
+
+         s - POLARIZATION
+  -15.42462  -12.70879     9.177e-001
+	            		 To p: 0.00000      To s: 0.02868
+
+
+         p - POLARIZATION
+  -15.42462  -12.70879     9.177e-001
+	            		 To p: 0.02868      To s: 0.00000
+ time is  0: 0:14.89 
+
+
+
+__________________________________________________________________
