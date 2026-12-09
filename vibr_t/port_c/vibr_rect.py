@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """Запуск программы А. М. Лерера для прямоугольных столбиков (exe из письма 06.11.2026) из Python: одна длина волны - один процесс.
 
-Исходников этой версии нет, только VIBR_T.__e и Vvod.c. Exe лежит вне git, путь - переменная VIBR_RECT_EXE или
-Obsidian-служебное/.../от Лерера/Письма 06.11.2026/статья1/VIBR_T.__e на Диске.
+Exe лежит вне git: по умолчанию Obsidian-служебное/.../от Лерера/Письма 06.11.2026/статья1/VIBR_T.__e на Диске
+(копируется в build/). Переменная VIBR_RECT_EXE задаёт другой exe, он запускается на месте, рядом со своими DLL MKL.
+Версия 20.08.2026 (исходники - vibr_t/rect/, exe - .../Лев Яковлев/Письмо 09.12.2026/exe/VIBR_T.exe) читает первой
+строкой «GR COMP»: для неё VIBR_RECT_FORMAT=comp. На одном входе обе версии дают одинаковые R, T, delta P.
 
 Вопрос «Will you build the schedules» exe читает клавишей с консоли (getch), а не из стандартного ввода, поэтому без консоли
 он висит без расхода процессора. Здесь процесс получает скрытую консоль (CREATE_NO_WINDOW), а клавиша пишется в неё.
@@ -40,15 +42,23 @@ class _Rec(ctypes.Structure):
 
 def exe_path():
     """Копия exe с обычным расширением в build/, источник - см. описание модуля."""
+    env = os.environ.get("VIBR_RECT_EXE")
+    if env:
+        # на месте: exe 20.08-версии собран с oneMKL и ищет mkl_rt.2.dll рядом с собой
+        return Path(env)
     dst = BUILD / "vibr_rect.exe"
     if dst.exists():
         return dst
-    env = os.environ.get("VIBR_RECT_EXE")
-    src = Path(env) if env else next(iter(Path.home().glob(
+    src = next(iter(Path.home().glob(
         "Мой диск*/Obsidian-служебное/PhD/Scientific_study/Scientific_study/paper_analysis/from_Lerer/от Лерера/Письма 06.11.2026/статья1/VIBR_T.__e")))
     BUILD.mkdir(exist_ok=True)
     shutil.copy2(src, dst)
     return dst
+
+
+def gr_line():
+    """Первая строка входного файла: версия 20.08.2026 читает два числа (GR, COMP), версия 06.11 - одно."""
+    return "/ GR COMP / 0 0" if os.environ.get("VIBR_RECT_FORMAT") == "comp" else "/ GR / 0"
 
 
 def _press(pid, ch="n"):
@@ -99,7 +109,7 @@ def input_text(g, b, lam, eps_pillar, eps_layer):
     nl, kl = nk(eps_layer)
     x = lam / 1.00001
     return "\n".join([
-        "/ GR / 0",
+        gr_line(),
         "/ n_eps / 1",
         "/ if (GR) T /",
         "/ fl AF / 0 %.7f 100000 %.7f" % (x, lam + 0.5),
@@ -129,7 +139,7 @@ def input_text_layers(g, b, lam, eps_pillar, layers):
     np_, kp = nk(eps_pillar)
     x = lam / 1.00001
     lines = [
-        "/ GR / 0",
+        gr_line(),
         "/ n_eps / 1",
         "/ if (GR) T /",
         "/ fl AF / 0 %.7f 100000 %.7f" % (x, lam + 0.5),
