@@ -95,7 +95,10 @@ def scheme():
         a.annotate("", xy=(2.62, 0.0), xytext=(2.62, hp), arrowprops=dict(arrowstyle="<->"))
         a.text(2.66, hp / 2, "$h_p$", fontsize=13.5, va="center")
         a.annotate("", xy=(0.5 - w / 2, hp + 0.1), xytext=(0.5 + w / 2, hp + 0.1), arrowprops=dict(arrowstyle="<->"))
-        a.text(0.5, hp + 0.15, "$a$", fontsize=13.5, ha="center")
+        a.text(0.5 + 0.04, hp + 0.13, "$a$", fontsize=13.5, ha="left")
+        # период d отложен между осями соседних столбиков: оси показаны штриховыми линиями
+        for xc in (0.5, 1.5):
+            a.plot([xc, xc], [0.0, hp + 0.5], ls="--", lw=0.9, color="k")
         a.annotate("", xy=(0.5, hp + 0.42), xytext=(1.5, hp + 0.42), arrowprops=dict(arrowstyle="<->"))
         a.text(1.0, hp + 0.47, "$d$", fontsize=13.5, ha="center")
         a.set_xlim(-0.5, 2.95)
@@ -112,7 +115,7 @@ def scheme():
 
 PAIRS3 = (("ZrN+AZO", "ZrN + AZO, опубликованные постоянные"), ("Cu+TiN_LL", "Cu + TiN, таблицы библиотеки [Лерер]"),
           ("TiN+AZO_LL", "TiN + AZO, таблицы библиотеки [Лерер]"))
-NAMES = {"A": "смесь в одном слое, по 0,10", "B10": "раздельные слои, по 0,10", "B20": "раздельные слои, по 0,20"}
+NAMES = {"A": "смесь в одном слое, по 0,1", "B10": "раздельные слои, по 0,1", "B20": "раздельные слои, по 0,2"}
 COLORS = {"A": "#d62728", "B10": "#1f77b4", "B20": "#2ca02c"}
 STYLES = {"A": "-", "B10": "--", "B20": "-."}
 
@@ -156,12 +159,12 @@ def spectra5():
     pal = {"TiN": "#1f77b4", "ZrN": "#2ca02c", "AZO": "#d62728", "Al": "#7f7f7f", "Cu": "#ff7f0e"}
     for c in ("TiN", "ZrN", "AZO", "Al", "Cu"):
         r = best[(c, "5000")]
-        ax[0].plot(lams, [float(r[k]) for k in cols], color=pal[c], lw=1.8, label="%s 0,10" % c)
+        ax[0].plot(lams, [float(r[k]) for k in cols], color=pal[c], lw=1.8, label="%s 0,1" % c)
     for c, col in (("Cu+AZO", "#ff7f0e"), ("TiN+AZO", "#1f77b4"), ("ZrN+AZO", "#2ca02c")):
         for f, ls in (("10", "-"), ("05", "--")):
             r = best[(c + "_" + f, "5000")]
             ax[1].plot(lams, [float(r[k]) for k in cols], color=col, ls=ls, lw=1.8,
-                       label="%s по 0,%s" % (c.replace("+", " + "), f))
+                       label="%s по %s" % (c.replace("+", " + "), {"10": "0,1", "05": "0,05"}[f]))
     ax[0].set_title("один сорт частиц", fontsize=12)
     ax[1].set_title("два сорта частиц", fontsize=12)
     for a in ax:

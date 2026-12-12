@@ -160,7 +160,7 @@ def plot(s):
     n = len(s)
     fig, axes = plt.subplots(2, n, figsize=(3.7 * n, 6.2) if P.ARTICLE else (4.4 * n, 6.4), squeeze=False, sharex="col")
     for j, (label, (lam, ac, af, av)) in enumerate(s.items()):
-        title = {"Au_MG": "Au 0,10; слой 2 мкм", "ZrN+AZO_10": "ZrN + AZO по 0,10; 5 мкм", "TiN+AZO_10": "TiN + AZO по 0,10; 5 мкм"}
+        title = {"Au_MG": "Au 0,1; слой 2 мкм", "ZrN+AZO_10": "ZrN + AZO по 0,1; 5 мкм", "TiN+AZO_10": "TiN + AZO по 0,1; 5 мкм"}
         key = next(k for k in title if label.startswith(k))
         a, b = axes[0][j], axes[1][j]
         a.plot(lam, af, "-", color="#1f77b4", lw=1.9, label=P.term("метод Фурье-мод, 221 гармоника"))
